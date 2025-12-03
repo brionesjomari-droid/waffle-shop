@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import CartNav from './CartNav';
+import { useNotify } from './NotificationProvider';
 
 function AddProduct({ addProduct, cart }) {
   const [name, setName] = useState('');
@@ -9,6 +10,7 @@ function AddProduct({ addProduct, cart }) {
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [rating, setRating] = useState('0');
+  const { notify } = useNotify() ?? {};
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -36,6 +38,9 @@ function AddProduct({ addProduct, cart }) {
     };
 
     addProduct(newProduct);
+    if (notify) {
+      notify(`${newProduct.name} added successfully!`, 'success');
+    }
     setName(''); setPrice(''); setQuantity('1'); setImage(''); setDescription(''); setCategory(''); setRating('0');
   };
 

@@ -5,6 +5,7 @@ import ProductDetail from './Components/ProductDetail';
 import AddProduct from './Components/AddProduct';
 import Header from './Components/Header';
 import Cart from './Components/Cart';
+import NotificationProvider from './Components/NotificationProvider';
 import './App.css';
 
 function App() {
@@ -104,11 +105,12 @@ function App() {
   const total = products.reduce((sum, product) => sum + product.subtotal, 0);
 
   return (
-    <Router>
-      <div className="app">
-        <Header cart={cart} />
-        <main className="main-content">
-          <Routes>
+    <NotificationProvider>
+      <Router>
+        <div className="app">
+          <Header cart={cart} />
+          <main className="main-content">
+            <Routes>
             <Route path="/" element={
               <ProductList
                 products={filteredProducts}
@@ -123,10 +125,11 @@ function App() {
             <Route path="/product/:id" element={<ProductDetail products={products} updateQuantity={updateQuantity} addToCart={addToCart} />} />
             <Route path="/add-product" element={<AddProduct addProduct={addProduct} cart={cart} setCart={setCart} />} />
             <Route path="/cart" element={<Cart cart={cart} setCart={setCart} />} />
-          </Routes>
-        </main>
-      </div>
-    </Router>
+            </Routes>
+          </main>
+        </div>
+      </Router>
+    </NotificationProvider>
   );
 }
 

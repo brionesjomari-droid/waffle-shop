@@ -1,9 +1,16 @@
 import React from 'react';
+import { useNotify } from './NotificationProvider';
 import { Link } from 'react-router-dom';
 
 function Cart({ cart, setCart }) {
+  const { notify } = useNotify() ?? {};
+
   const handleRemove = (id) => {
+    const item = cart[id];
     setCart(cart.filter((item, idx) => idx !== id));
+    if (notify) {
+      notify(`${item?.name ?? 'Item'} removed from cart`, 'warning');
+    }
   };
 
   const total = cart.reduce((sum, item) => sum + (item.price || 0) * (item.quantity || 1), 0);
